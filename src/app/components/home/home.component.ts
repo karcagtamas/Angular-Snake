@@ -9,19 +9,17 @@ import Point from 'src/app/models/point';
 import { SecondsPipe } from '../../pipes/seconds.pipe';
 
 @Component({
-    selector: 'app-home',
-    templateUrl: './home.component.html',
-    styleUrls: ['./home.component.scss'],
-    imports: [SecondsPipe]
+  selector: 'app-home',
+  templateUrl: './home.component.html',
+  styleUrls: ['./home.component.scss'],
+  imports: [SecondsPipe],
 })
 export class HomeComponent implements OnInit {
   game: Game = new Game();
   ms = 0;
   alert = '';
   interval;
-  @HostListener('document:keypress', ['$event']) handleKeyPress(
-    event: KeyboardEvent
-  ) {
+  @HostListener('document:keypress', ['$event']) handleKeyPress(event: KeyboardEvent) {
     switch (event.key) {
       case 'w':
         if (this.game.snake.direction !== Direction.DOWN) {
@@ -53,8 +51,6 @@ export class HomeComponent implements OnInit {
         break;
     }
   }
-
-  constructor() {}
 
   ngOnInit() {
     this.setSnake();
@@ -104,9 +100,7 @@ export class HomeComponent implements OnInit {
     for (const i of this.game.snake.body) {
       this.game.table.fields[i.x][i.y].color = this.game.snake.bodyColor;
     }
-    this.game.table.fields[this.game.snake.head.x][
-      this.game.snake.head.y
-    ].color = this.game.snake.headColor;
+    this.game.table.fields[this.game.snake.head.x][this.game.snake.head.y].color = this.game.snake.headColor;
   }
 
   moveForward() {
@@ -161,20 +155,16 @@ export class HomeComponent implements OnInit {
   }
 
   checkFood(x: number, y: number) {
-    const food: Food = this.game.table.foods.find(
-      f => f.position.x === x && f.position.y === y
-    );
+    const food: Food = this.game.table.foods.find((f) => f.position.x === x && f.position.y === y);
     if (food) {
       if (food.isKill) {
         this.stopGame(Error.KILLING_FOOD);
       } else {
         this.game.snake.length += food.value;
         for (let i = 0; i < food.value; i++) {
-          this.game.snake.body.push(
-            this.game.snake.body[this.game.snake.body.length - 1]
-          );
+          this.game.snake.body.push(this.game.snake.body[this.game.snake.body.length - 1]);
         }
-        this.game.table.foods = this.game.table.foods.filter(f => f !== food);
+        this.game.table.foods = this.game.table.foods.filter((f) => f !== food);
         this.game.table.foods.push(this.genFood(false, false));
         if (this.game.snake.length % 5 === 0) {
           this.game.table.foods.push(this.genFood(false, true));
@@ -210,10 +200,7 @@ export class HomeComponent implements OnInit {
     do {
       x = Math.floor(Math.random() * this.game.table.cols);
       y = Math.floor(Math.random() * this.game.table.rows);
-    } while (
-      this.game.table.fields[x][y].color !== this.game.table.background ||
-      (x === 5 && y >= 5 && y <= 9)
-    );
+    } while (this.game.table.fields[x][y].color !== this.game.table.background || (x === 5 && y >= 5 && y <= 9));
     food.position = new Point(x, y);
     return food;
   }

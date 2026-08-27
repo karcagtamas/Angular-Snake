@@ -1,7 +1,5 @@
 <div class="home">
-  <div class="stat">
-    Pontok: {{ game.snake.length }} Idő: {{ ms | seconds }}
-  </div>
+  <div class="stat">Pontok: {{ game.snake.length }} Idő: {{ ms | seconds }}</div>
   <div class="buttons">
     <button (click)="startGame()" [disabled]="!game.reseted">Start</button>
     <button (click)="resetGame()" [disabled]="game.isOn">Reset</button>
@@ -10,14 +8,11 @@
   <div class="frame">
     <div class="table">
       @for (row of game.table.fields; track row) {
-        <div class="row">
-          @for (col of row; track col) {
-            <div
-              class="border field"
-              [style.background-color]="col.color"
-            ></div>
-          }
-        </div>
+      <div class="row">
+        @for (col of row; track col) {
+        <div class="border field" [style.background-color]="col.color"></div>
+        }
+      </div>
       }
     </div>
   </div>

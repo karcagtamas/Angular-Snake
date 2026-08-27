@@ -4,9 +4,10 @@ import Food from './food';
 import { FOODS } from './foodTypes';
 
 export default class Table {
-  rows: number;
-  cols: number;
-  fields: Field[][];
+  readonly rows: number;
+  readonly cols: number;
+
+  readonly fields: Field[][];
   foods: Food[];
   countOfFoods: number;
   background: string;
@@ -44,10 +45,7 @@ export default class Table {
       do {
         x = Math.floor(Math.random() * this.cols);
         y = Math.floor(Math.random() * this.rows);
-      } while (
-        this.fields[x][y].color !== this.background ||
-        (x === 5 && y >= 5 && y <= 9)
-      );
+      } while (this.fields[x][y].color !== this.background || (x === 5 && y >= 5 && y <= 9));
       food.position = new Point(x, y);
       this.fields[x][y].color = food.color;
       this.foods.push(food);
